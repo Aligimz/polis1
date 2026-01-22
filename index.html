@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجدول الرسمي للسوات - </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2d4a8a;
+            --accent-color: #e6af2e;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .data-protection {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .print-controls {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .print-btn {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .print-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .controls {
+            padding: 20px 30px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            padding: 0 30px 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 1000px;
+        }
+        
+        thead {
+            background-color: #f1f5fd;
+        }
+        
+        th {
+            padding: 16px 12px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 16px;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eaeaea;
+            text-align: right;
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: #f9fafc;
+        }
+        
+        tbody tr.editing {
+            background-color: #fff9e6;
+        }
+        
+        .id-cell {
+            font-weight: 700;
+            color: var(--primary-color);
+            width: 80px;
+        }
+        
+        .rank-cell {
+            font-weight: 600;
+        }
+        
+        .rank-1 { color: #000000; font-weight: 800; } /* فريق أول */
+        .rank-2 { color: #000000; font-weight: 700; } /* فريق */
+        .rank-3 { color: #1a365d; font-weight: 700; } /* عميد */
+        .rank-4 { color: #1a365d; font-weight: 600; } /* عقيد */
+        .rank-5 { color: #2d4a8a; font-weight: 600; } /* مقدم */
+        .rank-6 { color: #2d4a8a; font-weight: 500; } /* رائد */
+        .rank-7 { color: #4a6fc1; font-weight: 500; } /* نقيب */
+        .rank-8 { color: #4a6fc1; font-weight: 400; } /* ملازم أول */
+        .rank-9 { color: #6c8fd8; font-weight: 400; } /* ملازم */
+        .rank-10 { color: #8aa8e6; } /* رقيب أول */
+        .rank-11 { color: #8aa8e6; } /* رقيب */
+        .rank-12 { color: #a8c1f0; } /* عريف */
+        .rank-13 { color: #a8c1f0; } /* جندي أول */
+        .rank-14 { color: #c5d6f8; } /* جندي */
+        
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-start;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .action-btn.edit {
+            background-color: var(--warning-color);
+            color: #212529;
+        }
+        
+        .action-btn.save {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .action-btn.cancel {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .action-btn.delete {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+        
+        .empty-row {
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            padding: 30px;
+        }
+        
+        .footer-info {
+            padding: 15px 30px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eaeaea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        /* تنسيقات الطباعة */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            
+            header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 2px solid black;
+                padding: 15px 0;
+            }
+            
+            .data-protection, .print-controls, .controls, .footer-info,
+            .action-buttons, .search-box, .btn, .modal {
+                display: none !important;
+            }
+            
+            .table-container {
+                padding: 0;
+                overflow: visible;
+            }
+            
+            table {
+                min-width: 100%;
+                border: 1px solid #000;
+                font-size: 12px;
+            }
+            
+            th, td {
+                border: 1px solid #000 !important;
+                padding: 8px !important;
+            }
+            
+            thead {
+                background-color: #ddd !important;
+            }
+            
+            tbody tr:hover {
+                background-color: white !important;
+            }
+            
+            /* تأكد من أن الصفحة تتلاءم مع A4 */
+            @page {
+                size: A4;
+                margin: 1cm;
+            }
+            
+            body, .container, table {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            
+            /* تجنب قطع الصفوف بين الصفحات */
+            tr {
+                page-break-inside: avoid;
+            }
+            
+            /* ترويسة الطباعة */
+            .print-header {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #000;
+                padding-bottom: 10px;
+            }
+            
+            .print-header h1 {
+                font-size: 20px;
+                margin-bottom: 5px;
+            }
+            
+            .print-header .subtitle {
+                font-size: 14px;
+                color: #666;
+            }
+            
+            .print-footer {
+                display: block !important;
+                text-align: center;
+                margin-top: 20px;
+                font-size: 10px;
+                color: #666;
+                border-top: 1px solid #000;
+                padding-top: 10px;
+            }
+        }
+        
+        .print-header, .print-footer {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+            
+            .table-container {
+                padding: 0 15px 20px;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .footer-info {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .stats {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .print-controls {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .data-protection {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 10px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ترويسة الطباعة (تظهر فقط عند الطباعة) -->
+        <div class="print-header">
+            <h1>الجدول الرسمي للسوات</h1>
+            <div class="subtitle">جمهورية العراق - للسوات</div>
+            <div class="print-date" id="printDate"></div>
+        </div>
+        
+        <header>
+            <div class="data-protection">
+                <i class="fas fa-shield-alt"></i>
+                <span>جميع البيانات محفوظة تلقائياً
+                  /  حقوق علي السوداني/
+                </span>
+            </div>
+            
+            <h1>الجدول الرسمي للسوات</h1>
+            <div class="subtitle">النظام الآمن لحفظ البيانات الرسمية - لا يمكن فقدان أي بيانات</div>
+            
+            <div class="print-controls">
+                <button class="print-btn" id="printBtn">
+                    <i class="fas fa-print"></i> طباعة الجدول
+                </button>
+                <button class="print-btn" id="printSelectedBtn">
+                    <i class="fas fa-print"></i> طباعة المحدد
+                </button>
+            </div>
+        </header>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="addNewBtn">
+                <i class="fas fa-plus-circle"></i> إضافة سجل جديد
+            </button>
+            <button class="btn btn-success" id="saveAllBtn">
+                <i class="fas fa-save"></i> حفظ نسخة احتياطية
+            </button>
+            <button class="btn btn-secondary" id="importBtn">
+                <i class="fas fa-file-import"></i> استيراد بيانات
+            </button>
+            <button class="btn btn-danger" id="clearFiltersBtn">
+                <i class="fas fa-filter"></i> مسح الفلاتر
+            </button>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="بحث في الجدول...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="investigationsTable">
+                <thead>
+                    <tr>
+                        <th width="50"><input type="checkbox" id="selectAll"></th>
+                        <th width="70">م</th>
+                        <th width="120">الصنف</th>
+                        <th width="140">الرتبة</th>
+                        <th width="180">الوحدة</th>
+                        <th width="150">رقم الهوية</th>
+                        <th>الاسم الكامل</th>
+                        <th width="150">اليونت</th>
+                        <th width="180">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- تذييلة الطباعة (تظهر فقط عند الطباعة) -->
+        <div class="print-footer">
+            <p>صفحة 1 من 1 | تم الطباعة في: <span id="printFooterDate"></span></p>
+            <p>هذا مستند رسمي - للسوات - جمهورية العراق</p>
+        </div>
+        
+        <div class="footer-info">
+            <div>
+                <p>آخر تحديث: <span id="lastUpdate">-</span></p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalRecords">0</span>
+                    <span class="stat-label">إجمالي السجلات</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="selectedRecords">0</span>
+                    <span class="stat-label">محدد</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="lastBackup">-</span>
+                    <span class="stat-label">آخر نسخة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة إضافة/تعديل سجل -->
+    <div class="modal" id="recordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة سجل جديد</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="recordForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inputClass">الصنف:</label>
+                        <select id="inputClass" required>
+                            <option value="">اختر الصنف</option>
+                            <option value="ضابط">ضابط</option>
+                            <option value="فرد أمن">فرد أمن</option>
+                            <option value="ضابط متخصص">ضابط متخصص</option>
+                            <option value="فني">فني</option>
+                            <option value="إداري">إداري</option>
+                            <option value="طبيب">طبيب</option>
+                            <option value="مهندس">مهندس</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputRank">الرتبة:</label>
+                        <select id="inputRank" required>
+                            <option value="">اختر الرتبة</option>
+                            <option value="فريق أول">فريق أول</option>
+                            <option value="فريق">فريق</option>
+                            <option value="لواء">لواء</option>
+                            <option value="عميد">عميد</option>
+                            <option value="عقيد">عقيد</option>
+                            <option value="مقدم">مقدم</option>
+                            <option value="رائد">رائد</option>
+                            <option value="نقيب">نقيب</option>
+                            <option value="ملازم أول">ملازم أول</option>
+                            <option value="ملازم">ملازم</option>
+                            <option value="رقيب أول">رقيب أول</option>
+                            <option value="رقيب">رقيب</option>
+                            <option value="عريف">عريف</option>
+                            <option value="جندي أول">جندي أول</option>
+                            <option value="جندي">جندي</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inputUnit">الوحدة:</label>
+                    <input type="text" id="inputUnit" required placeholder="مثال: مباحث الجنائية - قسم التحقيقات">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inputId">رقم الهوية:</label>
+                        <input type="text" id="inputId" required placeholder="10 أرقام" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputStatus">الحالة:</label>
+                        <select id="inputStatus">
+                            <option value="نشط">نشط</option>
+                            <option value="إجازة">إجازة</option>
+                            <option value="مهمة">مهمة</option>
+                            <option value="دورة">دورة</option>
+                            <option value="غير نشط">غير نشط</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inputName">الاسم الكامل:</label>
+                    <input type="text" id="inputName" required placeholder="الاسم الثلاثي الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="inputNotes">اليونت:</label>
+                    <textarea id="inputNotes" rows="3" placeholder="أي ملاحظات إضافية..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 15px;"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-check"></i> حفظ
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn" style="flex: 1;">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- نافذة النسخ الاحتياطي -->
+    <div class="modal" id="backupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>النسخ الاحتياطي</h3>
+                <button class="close-btn" id="closeBackupModalBtn">&times;</button>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p>لحفظ نسخة احتياطية من جميع البيانات، انسخ النص أدناه واحفظه في ملف نصي:</p>
+                <textarea id="backupData" rows="10" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: monospace; margin-top: 10px;" readonly></textarea>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-success" id="copyBackupBtn" style="flex: 1;">
+                    <i class="fas fa-copy"></i> نسخ البيانات
+                </button>
+                <button class="btn btn-primary" id="downloadBackupBtn" style="flex: 1;">
+                    <i class="fas fa-download"></i> تنزيل ملف
+                </button>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 4px;">
+                <h4 style="margin-bottom: 10px; color: var(--primary-color);"><i class="fas fa-info-circle"></i> معلومات مهمة</h4>
+                <p style="font-size: 14px; color: #666;">
+                    جميع البيانات تحفظ تلقائياً في متصفحك. لحماية إضافية، قم بحفظ نسخة احتياطية دورياً.<br>
+                    لاستعادة البيانات: انسخ البيانات المحفوظة والصقها في حقل الاستيراد.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة الاستيراد -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>استيراد البيانات</h3>
+                <button class="close-btn" id="closeImportModalBtn">&times;</button>
+            </div>
+            <form id="importForm">
+                <div class="form-group">
+                    <label for="importData">الصق بيانات النسخ الاحتياطي هنا:</label>
+                    <textarea id="importData" rows="10" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: monospace;" placeholder="الصق بيانات JSON هنا..."></textarea>
+                </div>
+                <div class="form-group">
+                    <p style="color: #666; font-size: 14px; padding: 10px; background-color: #f8f9fa; border-radius: 4px;">
+                        <i class="fas fa-exclamation-triangle"></i> تحذير: سيتم استبدال جميع البيانات الحالية بالبيانات الجديدة.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-check"></i> تأكيد الاستيراد
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancelImportModalBtn" style="flex: 1;">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // مفاتيح التخزين
+        const STORAGE_KEY = 'investigations_final_data';
+        const BACKUP_KEY = 'investigations_backup_data';
+        const LAST_BACKUP_KEY = 'investigations_last_backup';
+        
+        // جميع الرتب بالترتيب
+        const allRanks = [
+            "فريق أول", "فريق", "لواء", "عميد", "عقيد", "مقدم", 
+            "رائد", "نقيب", "ملازم أول", "ملازم", "رقيب أول", 
+            "رقيب", "عريف", "جندي أول", "جندي"
+        ];
+        
+        // بيانات البداية إذا لم تكن هناك بيانات محفوظة
+        const initialData = [
+            { 
+                id: 1, 
+                class: "ضابط", 
+                rank: "رائد", 
+                unit: "مباحث الجنائية - قسم التحقيقات", 
+                idNumber: "1012345678", 
+                name: "خالد عبدالله محمد", 
+                notes: "", 
+                status: "نشط",
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                isSelected: false
+            },
+            { 
+                id: 2, 
+                class: "ضابط", 
+                rank: "نقيب", 
+                unit: "مباحث الأموال العامة", 
+                idNumber: "1023456789", 
+                name: "أحمد سعيد القحطاني", 
+                notes: "خبرة 10 سنوات في التحقيقات المالية", 
+                status: "نشط",
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                isSelected: false
+            },
+            { 
+                id: 3, 
+                class: "ضابط", 
+                rank: "ملازم أول", 
+                unit: "مباحث المخدرات", 
+                idNumber: "1034567890", 
+                name: "محمد علي الشهراني", 
+                notes: "", 
+                status: "مهمة",
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                isSelected: false
+            },
+            { 
+                id: 4, 
+                class: "فرد أمن", 
+                rank: "رقيب أول", 
+                unit: "مباحث الجنائية - حماية الشهود", 
+                idNumber: "1045678901", 
+                name: "سالم ناصر الحربي", 
+                notes: "دورة تدريبية خاصة في الحماية", 
+                status: "نشط",
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                isSelected: false
+            },
+            { 
+                id: 5, 
+                class: "ضابط", 
+                rank: "رائد", 
+                unit: "مباحث الجرائم الإلكترونية", 
+                idNumber: "1056789012", 
+                name: "فهد محمد العتيبي", 
+                notes: "خبير جرائم إلكترونية - ماجستير أمن معلومات", 
+                status: "دورة",
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                isSelected: false
+            }
+        ];
+        
+        // حالة التطبيق
+        let records = [];
+        let nextId = 6;
+        let isEditing = false;
+        let currentEditId = null;
+        let selectedCount = 0;
+        let lastBackupTime = null;
+
+        // عناصر DOM
+        const tableBody = document.getElementById('tableBody');
+        const addNewBtn = document.getElementById('addNewBtn');
+        const saveAllBtn = document.getElementById('saveAllBtn');
+        const importBtn = document.getElementById('importBtn');
+        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+        const searchInput = document.getElementById('searchInput');
+        const selectAllCheckbox = document.getElementById('selectAll');
+        const totalRecordsEl = document.getElementById('totalRecords');
+        const selectedRecordsEl = document.getElementById('selectedRecords');
+        const lastBackupEl = document.getElementById('lastBackup');
+        const lastUpdateEl = document.getElementById('lastUpdate');
+        const recordModal = document.getElementById('recordModal');
+        const backupModal = document.getElementById('backupModal');
+        const importModal = document.getElementById('importModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelModalBtn = document.getElementById('cancelModalBtn');
+        const recordForm = document.getElementById('recordForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const printBtn = document.getElementById('printBtn');
+        const printSelectedBtn = document.getElementById('printSelectedBtn');
+        const closeBackupModalBtn = document.getElementById('closeBackupModalBtn');
+        const copyBackupBtn = document.getElementById('copyBackupBtn');
+        const downloadBackupBtn = document.getElementById('downloadBackupBtn');
+        const backupData = document.getElementById('backupData');
+        const closeImportModalBtn = document.getElementById('closeImportModalBtn');
+        const cancelImportModalBtn = document.getElementById('cancelImportModalBtn');
+        const importForm = document.getElementById('importForm');
+        const importData = document.getElementById('importData');
+        const printDate = document.getElementById('printDate');
+        const printFooterDate = document.getElementById('printFooterDate');
+
+        // عناصر نموذج الإضافة/التعديل
+        const inputClass = document.getElementById('inputClass');
+        const inputRank = document.getElementById('inputRank');
+        const inputUnit = document.getElementById('inputUnit');
+        const inputId = document.getElementById('inputId');
+        const inputName = document.getElementById('inputName');
+        const inputNotes = document.getElementById('inputNotes');
+        const inputStatus = document.getElementById('inputStatus');
+
+        // تحميل البيانات من localStorage
+        function loadData() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            const savedBackupTime = localStorage.getItem(LAST_BACKUP_KEY);
+            
+            if (savedData) {
+                try {
+                    records = JSON.parse(savedData);
+                    // حساب أكبر ID
+                    if (records.length > 0) {
+                        nextId = Math.max(...records.map(r => r.id)) + 1;
+                    } else {
+                        nextId = 1;
+                    }
+                } catch (e) {
+                    console.error('خطأ في تحميل البيانات، استخدام البيانات الافتراضية');
+                    records = JSON.parse(JSON.stringify(initialData));
+                    saveData();
+                }
+            } else {
+                records = JSON.parse(JSON.stringify(initialData));
+                saveData();
+            }
+            
+            if (savedBackupTime) {
+                lastBackupTime = savedBackupTime;
+                lastBackupEl.textContent = formatDate(new Date(savedBackupTime));
+            }
+        }
+
+        // حفظ البيانات إلى localStorage
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                updateLastUpdateTime();
+                showNotification('تم حفظ البيانات تلقائياً', 'success');
+            } catch (e) {
+                console.error('خطأ في حفظ البيانات:', e);
+                showNotification('خطأ في حفظ البيانات', 'error');
+            }
+        }
+
+        // إنشاء نسخة احتياطية
+        function createBackup() {
+            const backup = {
+                metadata: {
+                    version: '1.0',
+                    exportDate: new Date().toISOString(),
+                    totalRecords: records.length
+                },
+                records: records
+            };
+            
+            localStorage.setItem(BACKUP_KEY, JSON.stringify(backup));
+            localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString());
+            lastBackupTime = new Date().toISOString();
+            lastBackupEl.textContent = formatDate(new Date());
+            
+            return JSON.stringify(backup, null, 2);
+        }
+
+        // تنسيق التاريخ
+        function formatDate(date) {
+            return date.toLocaleDateString('ar-EG') + ' ' + date.toLocaleTimeString('ar-EG');
+        }
+
+        // تحديث وقت التعديل الأخير
+        function updateLastUpdateTime() {
+            const now = new Date();
+            lastUpdateEl.textContent = formatDate(now);
+        }
+
+        // عرض إشعار
+        function showNotification(message, type = 'info') {
+            // إنشاء عنصر الإشعار
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                right: 20px;
+                background-color: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 6px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                z-index: 10000;
+                text-align: center;
+                font-weight: 600;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // إزالة الإشعار بعد 3 ثوان
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // إضافة أنيميشن للإشعارات
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateY(-100%); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateY(0); opacity: 1; }
+                to { transform: translateY(-100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            totalRecordsEl.textContent = records.length;
+            selectedCount = records.filter(r => r.isSelected).length;
+            selectedRecordsEl.textContent = selectedCount;
+            
+            // تحديث حالة تحديد الكل
+            selectAllCheckbox.checked = records.length > 0 && selectedCount === records.length;
+            selectAllCheckbox.indeterminate = selectedCount > 0 && selectedCount < records.length;
+        }
+
+        // الحصول على فئة الرتبة للتلوين
+        function getRankClass(rank) {
+            const rankIndex = allRanks.indexOf(rank);
+            if (rankIndex !== -1) {
+                return `rank-${rankIndex + 1}`;
+            }
+            return '';
+        }
+
+        // عرض الجدول
+        function renderTable(data = records) {
+            tableBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="empty-row">
+                            <i class="fas fa-inbox" style="font-size: 40px; margin-bottom: 10px; display: block; color: #ccc;"></i>
+                            لا توجد سجلات لعرضها. قم بإضافة سجل جديد.
+                        </td>
+                    </tr>
+                `;
+                updateStats();
+                return;
+            }
+            
+            data.forEach(record => {
+                const row = document.createElement('tr');
+                row.dataset.id = record.id;
+                
+                if (record.status === 'إجازة') row.style.backgroundColor = '#fff9e6';
+                if (record.status === 'مهمة') row.style.backgroundColor = '#e9f7fe';
+                if (record.status === 'دورة') row.style.backgroundColor = '#f8f9fa';
+                if (record.status === 'غير نشط') row.style.backgroundColor = '#f8f9fa';
+                
+                const rankClass = getRankClass(record.rank);
+                
+                row.innerHTML = `
+                    <td><input type="checkbox" class="record-select" data-id="${record.id}" ${record.isSelected ? 'checked' : ''}></td>
+                    <td class="id-cell">${record.id}</td>
+                    <td>${record.class}</td>
+                    <td class="rank-cell ${rankClass}">${record.rank}</td>
+                    <td>${record.unit}</td>
+                    <td>${record.idNumber}</td>
+                    <td>${record.name}</td>
+                    <td>${record.notes || '-'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit" onclick="editRecord(${record.id})">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                            <button class="action-btn delete" onclick="deleteRecord(${record.id})">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateStats();
+            updateLastUpdateTime();
+            
+            // إضافة مستمعي الأحداث لخانات التحديد
+            document.querySelectorAll('.record-select').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const recordId = parseInt(this.dataset.id);
+                    const record = records.find(r => r.id === recordId);
+                    if (record) {
+                        record.isSelected = this.checked;
+                        saveData();
+                        updateStats();
+                    }
+                });
+            });
+        }
+
+        // إضافة سجل جديد
+        function addNewRecord() {
+            isEditing = false;
+            modalTitle.textContent = 'إضافة سجل جديد';
+            recordForm.reset();
+            inputStatus.value = 'نشط';
+            recordModal.style.display = 'flex';
+            inputClass.focus();
+        }
+
+        // تعديل سجل
+        function editRecord(id) {
+            const record = records.find(r => r.id === id);
+            if (!record) return;
+            
+            isEditing = true;
+            currentEditId = id;
+            modalTitle.textContent = `تعديل السجل ${id}`;
+            
+            // تعبئة النموذج بالبيانات الحالية
+            inputClass.value = record.class;
+            inputRank.value = record.rank;
+            inputUnit.value = record.unit;
+            inputId.value = record.idNumber;
+            inputName.value = record.name;
+            inputNotes.value = record.notes || '';
+            inputStatus.value = record.status || 'نشط';
+            
+            recordModal.style.display = 'flex';
+            inputClass.focus();
+        }
+
+        // حذف سجل
+        function deleteRecord(id) {
+            if (!confirm('هل أنت متأكد من حذف هذا السجل؟ هذا الإجراء نهائي.')) return;
+            
+            records = records.filter(record => record.id !== id);
+            saveData();
+            renderTable();
+            showNotification('تم حذف السجل بنجاح', 'success');
+        }
+
+        // حفظ السجل (إضافة أو تعديل)
+        function saveRecord(recordData) {
+          
+            
+            // التحقق من عدم تكرار رقم الهوية (في حالة الإضافة فقط)
+            if (!isEditing) {
+                const existingRecord = records.find(r => r.idNumber === recordData.idNumber);
+                if (existingRecord) {
+                    alert(`رقم الهوية ${recordData.idNumber} موجود بالفعل للسجل ${existingRecord.id}`);
+                    return;
+                }
+            }
+            
+            const now = new Date().toISOString();
+            
+            if (isEditing) {
+                // تحديث السجل الموجود
+                const index = records.findIndex(r => r.id === currentEditId);
+                if (index !== -1) {
+                    records[index] = {
+                        ...records[index],
+                        class: recordData.class,
+                        rank: recordData.rank,
+                        unit: recordData.unit,
+                        idNumber: recordData.idNumber,
+                        name: recordData.name,
+                        notes: recordData.notes,
+                        status: recordData.status,
+                        updatedAt: now
+                    };
+                    
+                    showNotification('تم تعديل السجل بنجاح', 'success');
+                }
+            } else {
+                // إضافة سجل جديد
+                const newRecord = {
+                    id: nextId++,
+                    class: recordData.class,
+                    rank: recordData.rank,
+                    unit: recordData.unit,
+                    idNumber: recordData.idNumber,
+                    name: recordData.name,
+                    notes: recordData.notes,
+                    status: recordData.status,
+                    createdAt: now,
+                    updatedAt: now,
+                    isSelected: false
+                };
+                
+                records.push(newRecord);
+                showNotification('تم إضافة سجل جديد بنجاح', 'success');
+            }
+            
+            saveData();
+            renderTable();
+            recordModal.style.display = 'none';
+        }
+
+        // طباعة الجدول
+        function printTable(onlySelected = false) {
+            // تحديث تواريخ الطباعة
+            const now = new Date();
+            printDate.textContent = `تاريخ الطباعة: ${formatDate(now)}`;
+            printFooterDate.textContent = formatDate(now);
+            
+            // حفظ حالة التحديد الحالية
+            const currentRecords = records;
+            
+            // إذا طبع المحدد فقط، قم بتصفية السجلات
+            if (onlySelected) {
+                const selectedRecords = records.filter(r => r.isSelected);
+                if (selectedRecords.length === 0) {
+                    alert('لم تقم بتحديد أي سجلات للطباعة');
+                    return;
+                }
+                records = selectedRecords;
+                renderTable();
+            }
+            
+            // انتظر قليلاً ليتيح الوقت لتحديث العرض ثم اطبع
+            setTimeout(() => {
+                window.print();
+                
+                // استعادة السجلات الأصلية بعد الطباعة
+                if (onlySelected) {
+                    records = currentRecords;
+                    renderTable();
+                }
+            }, 100);
+        }
+
+        // فتح نافذة النسخ الاحتياطي
+        function openBackupModal() {
+            const backupJson = createBackup();
+            backupData.value = backupJson;
+            backupModal.style.display = 'flex';
+        }
+
+        // نسخ بيانات النسخ الاحتياطي
+        function copyBackupData() {
+            backupData.select();
+            document.execCommand('copy');
+            showNotification('تم نسخ البيانات إلى الحافظة', 'success');
+        }
+
+        // تنزيل بيانات النسخ الاحتياطي
+        function downloadBackupData() {
+            const backupJson = createBackup();
+            const dataStr = 'data:application/json;charset=utf-8,' + encodeURIComponent(backupJson);
+            const fileName = `${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataStr);
+            linkElement.setAttribute('download', fileName);
+            linkElement.click();
+            
+            showNotification('تم تنزيل ملف النسخة الاحتياطية', 'success');
+        }
+
+        // فتح نافذة الاستيراد
+        function openImportModal() {
+            importData.value = '';
+            importModal.style.display = 'flex';
+        }
+
+        // استيراد البيانات
+        function importDataFromJson(jsonData) {
+            try {
+                const importedData = JSON.parse(jsonData);
+                
+                if (!importedData.records || !Array.isArray(importedData.records)) {
+                    throw new Error('تنسيق البيانات غير صحيح');
+                }
+                
+                // التحقق من صحة البيانات
+                const validRecords = importedData.records.filter(record => 
+                    record.id && record.class && record.rank && record.unit && 
+                    record.idNumber && record.name
+                );
+                
+                if (validRecords.length === 0) {
+                    throw new Error('لا توجد سجلات صالحة في البيانات المستوردة');
+                }
+                
+                // استبدال البيانات الحالية
+                records = validRecords;
+                nextId = records.length > 0 ? Math.max(...records.map(r => r.id)) + 1 : 1;
+                
+                saveData();
+                renderTable();
+                showNotification(`تم استيراد ${validRecords.length} سجل بنجاح`, 'success');
+                
+                return true;
+            } catch (error) {
+                console.error('خطأ في استيراد البيانات:', error);
+                showNotification(`خطأ في استيراد البيانات: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        // البحث في الجدول
+        function searchTable() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                renderTable();
+                return;
+            }
+            
+            const filteredRecords = records.filter(record => 
+                record.class.toLowerCase().includes(searchTerm) ||
+                record.rank.toLowerCase().includes(searchTerm) ||
+                record.unit.toLowerCase().includes(searchTerm) ||
+                record.idNumber.toLowerCase().includes(searchTerm) ||
+                record.name.toLowerCase().includes(searchTerm) ||
+                (record.notes && record.notes.toLowerCase().includes(searchTerm)) ||
+                (record.status && record.status.toLowerCase().includes(searchTerm))
+            );
+            
+            renderTable(filteredRecords);
+        }
+
+        // تحديد/إلغاء تحديد الكل
+        function toggleSelectAll() {
+            const isChecked = selectAllCheckbox.checked;
+            records.forEach(record => {
+                record.isSelected = isChecked;
+            });
+            saveData();
+            renderTable();
+        }
+
+        // مسح الفلاتر والبحث
+        function clearFilters() {
+            searchInput.value = '';
+            renderTable();
+            showNotification('تم مسح جميع الفلاتر', 'info');
+        }
+
+        // معالجة تقديم نموذج السجل
+        recordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const recordData = {
+                class: inputClass.value.trim(),
+                rank: inputRank.value.trim(),
+                unit: inputUnit.value.trim(),
+                idNumber: inputId.value.trim(),
+                name: inputName.value.trim(),
+                notes: inputNotes.value.trim(),
+                status: inputStatus.value
+            };
+            
+            // التحقق من صحة البيانات
+            if (!recordData.class || !recordData.rank || !recordData.unit || !recordData.idNumber || !recordData.name) {
+                alert('الرجاء ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            saveRecord(recordData);
+        });
+
+        // معالجة تقديم نموذج الاستيراد
+        importForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const jsonData = importData.value.trim();
+            if (!jsonData) {
+                alert('الرجاء إدخال بيانات النسخ الاحتياطي');
+                return;
+            }
+            
+            if (confirm('سيتم استبدال جميع البيانات الحالية. هل أنت متأكد؟')) {
+                if (importDataFromJson(jsonData)) {
+                    importModal.style.display = 'none';
+                }
+            }
+        });
+
+        // إغلاق النوافذ
+        function closeModal() {
+            recordModal.style.display = 'none';
+        }
+        
+        function closeBackupModal() {
+            backupModal.style.display = 'none';
+        }
+        
+        function closeImportModal() {
+            importModal.style.display = 'none';
+        }
+
+        // إضافة مستمعي الأحداث
+        addNewBtn.addEventListener('click', addNewRecord);
+        saveAllBtn.addEventListener('click', openBackupModal);
+        importBtn.addEventListener('click', openImportModal);
+        clearFiltersBtn.addEventListener('click', clearFilters);
+        printBtn.addEventListener('click', () => printTable(false));
+        printSelectedBtn.addEventListener('click', () => printTable(true));
+        selectAllCheckbox.addEventListener('change', toggleSelectAll);
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        cancelModalBtn.addEventListener('click', closeModal);
+        
+        closeBackupModalBtn.addEventListener('click', closeBackupModal);
+        copyBackupBtn.addEventListener('click', copyBackupData);
+        downloadBackupBtn.addEventListener('click', downloadBackupData);
+        
+        closeImportModalBtn.addEventListener('click', closeImportModal);
+        cancelImportModalBtn.addEventListener('click', closeImportModal);
+        
+        searchInput.addEventListener('input', searchTable);
+        
+        // إغلاق النوافذ عند النقر خارجها
+        window.addEventListener('click', function(e) {
+            if (e.target === recordModal) closeModal();
+            if (e.target === backupModal) closeBackupModal();
+            if (e.target === importModal) closeImportModal();
+        });
+
+        // الحفظ التلقائي عند إغلاق الصفحة
+        window.addEventListener('beforeunload', function() {
+            saveData();
+        });
+
+        // التهيئة الأولية
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            renderTable();
+            
+            // تعيين التركيز على حقل البحث
+            setTimeout(() => {
+                searchInput.focus();
+            }, 100);
+            
+            // عرض رسالة ترحيب
+            setTimeout(() => {
+                showNotification('مرحباً بك في نظام الجدول الرسمي للمباحث. جميع البيانات تحفظ تلقائياً.', 'info');
+            }, 1000);
+        });
+
+        // جعل الدوال متاحة عالمياً للاستدعاء من HTML
+        window.editRecord = editRecord;
+        window.deleteRecord = deleteRecord;
+    </script>
+</body>
+</html>
